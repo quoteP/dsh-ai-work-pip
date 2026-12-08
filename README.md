@@ -1,5 +1,9 @@
 # dsh-ai-work-pip · AI 工作画中画
 
+[![npm version](https://img.shields.io/npm/v/dsh-ai-work-pip.svg)](https://www.npmjs.com/package/dsh-ai-work-pip)
+[![license](https://img.shields.io/npm/l/dsh-ai-work-pip.svg)](LICENSE)
+[![source](https://img.shields.io/badge/source-GitHub-181717?logo=github)](https://github.com/quoteP/dsh-ai-work-pip)
+
 DSH Web GUI 的浮动「AI 工作画中画」浮层：把 Agent 驱动的那个浏览器（`@linxin666/dsh-client-ui-browser-view` 在右栏显示的那一路实时画面）搬到一个**可拖拽、可缩放、可折叠、可关闭**的小窗里，页内置顶、只读。
 
 > **前置依赖**：必须先安装 `@linxin666/dsh-client-ui-browser-view`（提供浏览器与画面流）。本插件只订阅它的画面，**自己不起浏览器**；没装它时浮窗不会出现（控制台会有一条一次性的提示）。

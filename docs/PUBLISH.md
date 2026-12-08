@@ -9,7 +9,7 @@
 | 包名 `dsh-ai-work-pip` | ✅ 在 npm 上未被占用（2026-12-08 查） |
 | 版本 | ✅ `0.1.0` **已发布到 npm**（2026-12-08，`npm view dsh-ai-work-pip version` → 0.1.0） |
 | 许可证 | MIT（`LICENSE`） |
-| 仓库 | ✅ 本地 git 已初始化并提交；remote 已指向 `github.com/quoteP/dsh-ai-work-pip`，**尚未 push（缺凭据）** |
+| 仓库 | ✅ 已推送到 `github.com/quoteP/dsh-ai-work-pip`（`main` + `v0.1.0` tag），通过 SSH 推送 |
 | npm 登录 | ✅ 已登录（`quote_p`） |
 | GitHub CLI | ❌ 未安装（`gh` 不在 PATH） |
 | 打包校验 | `npm pack --dry-run` 通过（见下） |
