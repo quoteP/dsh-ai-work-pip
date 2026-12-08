@@ -1,0 +1,68 @@
+# 上架清单（GitHub + npm + 插件市场）
+
+当前状态：代码、文档、演示素材、本地 git 仓库**都已就绪**；只差账号侧的三个动作（需要你本人执行）。
+
+## 0. 现状核对
+
+| 项 | 状态 |
+| --- | --- |
+| 包名 `dsh-ai-work-pip` | ✅ 在 npm 上未被占用（2026-12-08 查） |
+| 版本 | `0.1.0`（未发布） |
+| 许可证 | MIT（`LICENSE`） |
+| 仓库 | ✅ 本地 git 已初始化，1 个提交；**没有 remote** |
+| npm 登录 | ❌ 未登录（`npm whoami` → `ENEEDAUTH`） |
+| GitHub CLI | ❌ 未安装（`gh` 不在 PATH） |
+| 打包校验 | `npm pack --dry-run` 通过（见下） |
+
+## 1. GitHub
+
+```bash
+# 在 GitHub 上新建空仓库 dsh-ai-work-pip（不要初始化 README）
+git remote add origin git@github.com:<你的用户名>/dsh-ai-work-pip.git
+git push -u origin main        # 默认分支可能是 master，按实际来
+```
+
+推送后在 `package.json` 补上（目前故意留空，避免写错地址）：
+
+```json
+"repository": { "type": "git", "url": "git+https://github.com/<用户名>/dsh-ai-work-pip.git" },
+"homepage": "https://github.com/<用户名>/dsh-ai-work-pip#readme",
+"bugs": { "url": "https://github.com/<用户名>/dsh-ai-work-pip/issues" }
+```
+
+> 建议在 GitHub 仓库设置里加上 topics：`dsh-plugin`、`deepseek-harness`、`picture-in-picture`。
+
+## 2. npm
+
+```bash
+npm adduser            # 交互式，账号密码只能你本人输入
+npm whoami             # 确认登录名
+npm publish            # 未 scope 的包默认公开
+```
+
+发布前本地自检（我可以代跑，见下）：
+`node --check lib/client.js` → `node scripts/verify.mjs` → `npm pack --dry-run`。
+
+## 3. 插件市场
+
+- 市场侧通常以 **npm 包名**收录，或在市场页提交 GitHub 仓库；提交入口以 `插件市场` 页面提示为准。
+- 详情页素材已按规范准备：`locale/*.json` 的 `meta.detail` → `docs/DETAIL.md` / `docs/DETAIL.zh.md`，配图 `docs/preview.svg`（无文字、640×300）。
+- 演示素材在 `docs/media/`（README 已引用）；建议市场详情页放 `demo-session-working.png` 或 `demo-live.gif`。
+
+## 4. 发布后验证
+
+```bash
+# 在干净的 DSH profile 里
+dsh plugin add dsh-ai-work-pip        # 或插件页搜索安装
+# 确认：插件页出现「AI 工作画中画」；打开浏览器后浮窗出现；9/9 冒烟通过
+```
+
+## 5. 已知道具与限制（如实写进商店描述更可信）
+
+- 必须在装 `@linxin666/dsh-client-ui-browser-view` 的环境里使用；没装时浮窗不出现（控制台有一条提示）。
+- 页面选择器选中某页后，上游会锁定该页，不再自动跟随 Agent；关掉该页或重启浏览器恢复。
+- Electron 里没有 Document PiP，桌面端置顶走视频 PiP；Linux/Wayland 不承诺置顶。
+
+## 6. 回滚
+
+发布 72 小时内可 `npm unpublish dsh-ai-work-pip@0.1.0 --force`；更推荐发一个 patch 版本修复。

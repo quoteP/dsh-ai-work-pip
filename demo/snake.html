@@ -208,8 +208,10 @@
       position: absolute;
       inset: 0;
       z-index: 2;
-      display: grid;
-      place-items: center;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      overflow-y: auto;
       padding: 24px;
       text-align: center;
       background:
@@ -231,6 +233,8 @@
     .overlay-panel {
       width: 100%;
       max-width: 370px;
+      flex: 0 0 auto;
+      margin-block: auto;
       transform: translateY(-2px);
     }
 
@@ -264,11 +268,76 @@
 
     .overlay-copy {
       max-width: 330px;
-      margin: 0 auto 22px;
+      margin: 0 auto 16px;
       color: #9db0b9;
       font-size: 13px;
       line-height: 1.8;
       letter-spacing: 0.015em;
+    }
+
+    .difficulty-picker {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      width: fit-content;
+      max-width: 100%;
+      margin: 0 auto 18px;
+    }
+
+    .difficulty-picker.is-hidden { display: none; }
+
+    .difficulty-label {
+      color: var(--muted);
+      font-size: 9.5px;
+      font-weight: 650;
+      letter-spacing: 0.18em;
+    }
+
+    .difficulty-options {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.035);
+    }
+
+    .difficulty-btn {
+      appearance: none;
+      min-width: 39px;
+      padding: 6px 10px;
+      border: 0;
+      border-radius: 999px;
+      color: #92a8af;
+      background: transparent;
+      font: inherit;
+      font-size: 11px;
+      font-weight: 750;
+      line-height: 1.2;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .difficulty-btn:hover:not(.is-active) {
+      color: #e8fff4;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .difficulty-btn.is-active {
+      color: #052116;
+      background: var(--accent);
+      box-shadow: 0 3px 14px rgba(72, 235, 161, 0.22);
+    }
+
+    .difficulty-note {
+      min-width: 28px;
+      color: #6f858d;
+      font-size: 9.5px;
+      font-weight: 550;
+      letter-spacing: 0.04em;
     }
 
     .primary-btn {

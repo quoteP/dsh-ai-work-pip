@@ -15,6 +15,10 @@ DSH Web GUI 的浮动「AI 工作画中画」浮层：把 Agent 驱动的那个�
 
 ![演示会话：同一 workspace 下新会话做出贪吃蛇并打开预览，右侧浮窗实时跟随](docs/media/demo-session.png)
 
+![开发进行中：Agent 正在改游戏，浮窗同时跟着它打开的页面](docs/media/demo-session-working.png)
+
+![标题栏 ×N 点开的页面选择器：滚动列表、当前页高亮、行尾可关页](docs/media/demo-tabs.gif)
+
 > 更多素材（介入流程、整机快照、单张静图）见 [docs/media](./docs/media/README.md)。
 
 
@@ -160,6 +164,14 @@ React 浮窗（shell.overlay，z-index 1000）
 - 适配 `@linxin666/dsh-client-ui-browser-view@0.4.20`、screencast 协议 `v1`、DSH `>=0.2.2-rc.3`。
 - 状态路由与 socket 都是宿主声明的 **anonymous + loopback-only** 路由，页面同源即可访问。
 - 浏览器视图升级若改了协议版本或路由，浮窗会**隐藏**并在控制台留一条点名契约的诊断，而不是半死不活；修法是照 [`docs/UPSTREAM-CONTRACT.md`](docs/UPSTREAM-CONTRACT.md) 第 6 节核对、改 `UPSTREAM` 那一段。
+
+## 安装
+
+```bash
+npm i -g dsh-ai-work-pip        # 发布后；或在插件页搜索安装
+```
+
+本地开发用目录安装：`dsh plugin add <本仓库路径>`。上架进度与账号侧步骤见 [PUBLISH](./docs/PUBLISH.md)。
 
 ## 安装 / 卸载
 
