@@ -1,0 +1,8 @@
+# Bundle patch for dsh-ai-work-pip.
+#
+# The package is a client-side overlay: the Host half is an empty `apply()` and
+# the Client module owns the floating window, so one row named after the package
+# is all this patch inserts. The row id is what Plugins lists.
+- insert:
+    - id: ai-work-pip
+      name: dsh-ai-work-pip

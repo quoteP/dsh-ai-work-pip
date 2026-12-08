@@ -1,0 +1,35 @@
+<svg width="640" height="300" viewBox="0 0 640 300" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+  <rect width="640" height="300" rx="16" fill="#F2F4F8"/>
+
+  <rect x="40" y="48" width="220" height="204" rx="12" fill="#FFFFFF" stroke="#E3E8F0" stroke-width="2"/>
+  <rect x="58" y="72" width="120" height="10" rx="5" fill="#D9E0EA"/>
+  <rect x="58" y="92" width="168" height="10" rx="5" fill="#E6EBF2"/>
+  <rect x="58" y="112" width="140" height="10" rx="5" fill="#E6EBF2"/>
+  <rect x="58" y="132" width="180" height="10" rx="5" fill="#E6EBF2"/>
+  <rect x="58" y="152" width="150" height="10" rx="5" fill="#2F6FD0" fill-opacity="0.22"/>
+  <rect x="58" y="180" width="160" height="10" rx="5" fill="#E6EBF2"/>
+  <rect x="58" y="200" width="96" height="10" rx="5" fill="#E6EBF2"/>
+
+  <rect x="300" y="40" width="300" height="220" rx="14" fill="#E7ECF4"/>
+
+  <rect x="262" y="84" width="316" height="196" rx="12" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3"/>
+  <path d="M274 84 H566 A12 12 0 0 1 578 96 V114 H262 V96 A12 12 0 0 1 274 84 Z" fill="#F7F8FA"/>
+  <circle cx="278" cy="99" r="4" fill="#22A06B"/>
+  <rect x="290" y="95" width="86" height="8" rx="4" fill="#D9E0EA"/>
+  <rect x="520" y="95" width="12" height="8" rx="4" fill="#DCE2EB"/>
+  <rect x="538" y="95" width="12" height="8" rx="4" fill="#DCE2EB"/>
+  <rect x="556" y="95" width="12" height="8" rx="4" fill="#DCE2EB"/>
+  <rect x="262" y="114" width="316" height="140" fill="#101215"/>
+  <rect x="276" y="126" width="288" height="116" rx="4" fill="#FFFFFF"/>
+  <rect x="356" y="146" width="128" height="12" rx="6" fill="#D9E0EA"/>
+  <rect x="316" y="176" width="208" height="9" rx="4" fill="#E6EBF2"/>
+  <rect x="336" y="194" width="168" height="9" rx="4" fill="#E6EBF2"/>
+  <rect x="376" y="212" width="88" height="9" rx="4" fill="#2F6FD0" fill-opacity="0.35"/>
+  <rect x="262" y="254" width="316" height="26" fill="#F7F8FA"/>
+  <rect x="276" y="262" width="118" height="8" rx="4" fill="#DCE2EB"/>
+  <rect x="404" y="260" width="86" height="12" rx="6" fill="#E3E8F0"/>
+  <rect x="500" y="262" width="66" height="8" rx="4" fill="#E3E8F0"/>
+
+  <circle cx="578" cy="84" r="13" fill="#2F6FD0"/>
+  <path d="M578 78.5 L582.4 84.2 H579.2 V88.6 H576.8 V84.2 H573.6 Z" fill="#FFFFFF"/>
+</svg>
