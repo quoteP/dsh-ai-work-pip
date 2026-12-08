@@ -4,29 +4,40 @@
 [![license](https://img.shields.io/npm/l/dsh-ai-work-pip.svg)](LICENSE)
 [![source](https://img.shields.io/badge/source-GitHub-181717?logo=github)](https://github.com/quoteP/dsh-ai-work-pip)
 
-DSH Web GUI 的浮动「AI 工作画中画」浮层：把 Agent 驱动的那个浏览器（`@linxin666/dsh-client-ui-browser-view` 在右栏显示的那一路实时画面）搬到一个**可拖拽、可缩放、可折叠、可关闭**的小窗里，页内置顶、只读。
+> **你是否也经历过这些？**
+>
+> - Agent 在浏览器里连开七八个页面，你只能不停打开侧栏追着看它在干嘛；
+> - 它做完一步就切走，等你回神，刚才那一屏已经没了；
+> - 它开始跑偏，你想叫停，得先找到输入框、翻回会话、再点停止。
+
+**AI 工作画中画**把这些收进一个 460×346 的小窗：Agent 在哪个页面、做了什么、上一屏什么样，一眼看到；想插话、想叫停，不用离开这个窗。
+
+![浮窗跟随演示会话打开的网页小游戏：蛇在动、计分板在走](docs/media/demo-live.gif)
+
+## 为什么是它
+
+| 你的痛点 | 它怎么解决 |
+| --- | --- |
+| 反复切屏追 Agent | 浮窗常驻，跟随它正在操作的那个页面（实时画面，不是截图轮播） |
+| 想回看上一屏 | 摘要行「最近 N」保留最近五帧，点开是缩略条，可「返回实时」 |
+| 多开的页面找不到 | 标题栏「×N」点开滚动列表直接切页；行尾 × 可关掉该页 |
+| Agent 不走浏览器时 | 显示它最近一次的工具截图（整机快照），标出工具名与时间 |
+| 想叫停，或补一句 | 「介入」发一句话（填进草稿并发送），或二次确认后停止运行 |
+| 切到别的应用 | 置顶（视频 PiP / 文档 PiP），小窗真的浮在上面 |
+| 明暗主题切换 | 颜色跟随 DSH 主题，系统浮动窗会重新取色 |
 
 > **前置依赖**：必须先安装 `@linxin666/dsh-client-ui-browser-view`（提供浏览器与画面流）。本插件只订阅它的画面，**自己不起浏览器**；没装它时浮窗不会出现（控制台会有一条一次性的提示）。
 > **权限与数据**：只读；只走 loopback；不上传任何页面数据；不转发鼠标键盘。
 
-> English: **AI work picture-in-picture** — a draggable / resizable / collapsible floating window that mirrors what the agent is doing in the DSH Web GUI. Today it subscribes to the live screencast the browser-view plugin already publishes (no second browser, no extra CDP session, no page data leaving the machine); the plan is to cover the rest of the desktop and add human intervention entry points.
+> English: **AI work picture-in-picture** — a floating window that mirrors what the agent is doing in the DSH Web GUI: the live browser, the newest machine screenshot, tab switching and human intervention, without opening the sidebar. Read-only, loopback-only, no page data leaves the machine.
 
-## 外观
+## 更多截图
 
-![浮窗跟随演示会话打开的网页小游戏：蛇在动、计分板在走](docs/media/demo-live.gif)
+![开发进行中：Agent 在改游戏，浮窗同时跟着它打开的页面](docs/media/demo-session-working.png)
 
-![标题栏 ×N 点开页面选择器](docs/media/pip-tabs.png)
+![标题栏 ×N 点开的页面选择器：三页滚动列表、当前页高亮、行尾可关页](docs/media/pip-tabs.png)
 
-![演示会话：同一 workspace 下新会话做出贪吃蛇并打开预览，右侧浮窗实时跟随](docs/media/demo-session.png)
-
-![开发进行中：Agent 正在改游戏，浮窗同时跟着它打开的页面](docs/media/demo-session-working.png)
-
-![标题栏 ×N 点开的页面选择器：滚动列表、当前页高亮、行尾可关页](docs/media/demo-tabs.gif)
-
-> 更多素材（介入流程、整机快照、单张静图）见 [docs/media](./docs/media/README.md)。
-
-
-![展开态：状态点、插件名、页面标题、标签数、置顶/折叠/展开到侧栏/关闭；中间实时画面；底部 22px 摘要行（左：当前动作或模式，右：最近 5 帧入口）；页脚 URL、会话 chip、只读提示](docs/pip-window.png)
+![展开态：状态点、插件名、页面标题、标签数、置顶/折叠/展开到侧栏/关闭；中间实时画面；底部摘要行；页脚 URL、会话 chip、只读提示](docs/pip-window.png)
 
 *展开态。截图里画面套画面，是因为这次验证把 Agent 浏览器指向了 DSH GUI 自己——自指测试，正常使用时看到的是被测网页。*
 

@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "AI work picture-in-picture",
-    "description": "Floats the agent's working view in a picture-in-picture window you can drag, resize, collapse and close. It reuses the live stream the browser view plugin already publishes, so it adds no second browser, sends nothing off the machine, and stays read-only: input still comes from the agent. Today it mirrors the browser the agent drives; more sources are planned. Opens from the frame's overlay layer whenever that browser is running; the expand button opens the native browser view tab in the right sidebar.",
+    "description": "Tired of chasing the agent across tabs? Keep its live browser view, latest screenshot and a page switcher in one always-on-top window: watch it work, jump in or stop it without opening the sidebar. Read-only, loopback only; requires the browser view plugin.",
     "detail": "docs/DETAIL.md"
   }
 }
