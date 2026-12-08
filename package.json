@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "description": "Floating picture-in-picture window for the DSH Web GUI that mirrors the agent-driven browser view.",
   "license": "MIT",
+  "author": "quote_p",
   "type": "module",
   "main": "lib/index.js",
   "exports": {
@@ -31,6 +32,14 @@
     "screenshot",
     "agent"
   ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/quoteP/dsh-ai-work-pip.git"
+  },
+  "homepage": "https://github.com/quoteP/dsh-ai-work-pip#readme",
+  "bugs": {
+    "url": "https://github.com/quoteP/dsh-ai-work-pip/issues"
+  },
   "dsh": {
     "engines": {
       "dsh": ">=0.2.2-rc.3"

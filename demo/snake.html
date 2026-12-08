@@ -935,12 +935,18 @@
       }
 
       function syncUI() {
+        const difficultyLabel = DIFFICULTIES[difficulty].label;
+        const showSpeed = mode === "running" || mode === "paused";
+
         document.body.dataset.gameState = mode;
         scoreValue.textContent = String(score);
         bestValue.textContent = String(best);
-        statusText.textContent = STATE_LABEL[mode];
+        statusText.textContent = showSpeed
+          ? `${STATE_LABEL[mode]} · ${difficultyLabel}速`
+          : STATE_LABEL[mode];
         pauseBtn.disabled = mode !== "running" && mode !== "paused";
-        pauseBtn.textContent = mode === "paused" ? "继续" : "暂停";
+        pauseBtn.classList.toggle("is-paused", mode === "paused");
+        pauseLabel.textContent = mode === "paused" ? "继续" : "暂停";
       }
 
       function announce(message) {
@@ -952,7 +958,7 @@
 
       function showOverlay(kind) {
         let title = "贪吃蛇";
-        let copy = "吃掉果实，身体会越来越长。别撞墙，也别咬到自己。";
+        let copy = "选好节奏，吃掉果实，身体会越来越长。别撞墙，也别咬到自己。";
         let label = "开始游戏";
         let hint = "方向键 / WASD 移动 · 空格暂停";
         let tag = "SNAKE · 01";
@@ -984,6 +990,8 @@
         kicker.textContent = tag;
         primaryLabel.textContent = label;
         overlayHint.textContent = hint;
+        difficultyPicker.classList.toggle("is-hidden", kind === "paused");
+        applyDifficultyUI();
         overlay.classList.remove("is-hidden");
         overlay.setAttribute("aria-hidden", "false");
       }
@@ -1005,7 +1013,7 @@
         directionQueue = [];
         score = 0;
         eaten = 0;
-        tickMs = BASE_TICK;
+        tickMs = DIFFICULTIES[difficulty].baseTick;
         accumulator = 0;
         particles = [];
         ripples = [];
@@ -1153,7 +1161,12 @@
         if (willEat) {
           score += SCORE_PER_FRUIT;
           eaten += 1;
-          tickMs = Math.max(MIN_TICK, BASE_TICK - Math.floor(eaten / FRUIT_PER_LEVEL) * TICK_STEP);
+
+          const speed = DIFFICULTIES[difficulty];
+          tickMs = Math.max(
+            speed.minTick,
+            speed.baseTick - Math.floor(eaten / speed.speedEvery) * speed.speedStep
+          );
 
           if (score > best) {
             best = score;
@@ -1538,6 +1551,12 @@
         } else if (mode !== "running") {
           beginGame();
         }
+      });
+
+      difficultyButtons.forEach(button => {
+        button.addEventListener("click", () => {
+          setDifficulty(button.dataset.difficulty);
+        });
       });
 
       pauseBtn.addEventListener("click", () => {
