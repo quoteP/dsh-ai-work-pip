@@ -168,10 +168,10 @@ React 浮窗（shell.overlay，z-index 1000）
 ## 安装
 
 ```bash
-npm i -g dsh-ai-work-pip        # 发布后；或在插件页搜索安装
+npm i dsh-ai-work-pip          # 已发布；也可在插件页搜索安装
 ```
 
-本地开发用目录安装：`dsh plugin add <本仓库路径>`。上架进度与账号侧步骤见 [PUBLISH](./docs/PUBLISH.md)。
+本地开发用目录安装：`dsh plugin add <本仓库路径>`。发布记录与账号侧说明见 [PUBLISH](./docs/PUBLISH.md)。
 
 ## 安装 / 卸载
 

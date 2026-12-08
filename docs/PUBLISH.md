@@ -7,10 +7,10 @@
 | 项 | 状态 |
 | --- | --- |
 | 包名 `dsh-ai-work-pip` | ✅ 在 npm 上未被占用（2026-12-08 查） |
-| 版本 | `0.1.0`（未发布） |
+| 版本 | ✅ `0.1.0` **已发布到 npm**（2026-12-08，`npm view dsh-ai-work-pip version` → 0.1.0） |
 | 许可证 | MIT（`LICENSE`） |
 | 仓库 | ✅ 本地 git 已初始化并提交；remote 已指向 `github.com/quoteP/dsh-ai-work-pip`，**尚未 push（缺凭据）** |
-| npm 登录 | ✅ 已登录（`npm whoami` → `quote_p`） |
+| npm 登录 | ✅ 已登录（`quote_p`） |
 | GitHub CLI | ❌ 未安装（`gh` 不在 PATH） |
 | 打包校验 | `npm pack --dry-run` 通过（见下） |
 
@@ -32,7 +32,15 @@ git push -u origin main        # 默认分支可能是 master，按实际来
 
 > 建议在 GitHub 仓库设置里加上 topics：`dsh-plugin`、`deepseek-harness`、`picture-in-picture`。
 
-## 2. npm
+## 2. npm（已完成）
+
+发布于 2026-12-08：`npm publish` 使用一个「Bypass 2FA」的 granular token 完成；新包首次发布走了 npm 的**暂存发布**，placeholder `0.0.0-stage` 先出现在 registry，几分钟后 `0.1.0` 转正（`latest`），tarball 可下载、`npm install` 验证通过。
+
+发布后请在该账号上**删掉那个 token**，并把 "Require two-factor authentication for write actions" 恢复勾选。
+
+### 历史记录（踩坑）
+- `npm publish` 报 `EOTP`：账户 2FA 为安全密钥（WebAuthn），CLI 只认 TOTP 动态码；改成 `auth-only` 也仍然要求 OTP。
+- 最终用 **Bypass 2FA 的 granular token** 发布成功；该 token 未落盘（临时 `.npmrc` + 一次性文件，发完即删）。
 
 > **2026-12-08 实测**：`npm publish` 返回 `403 ... Two-factor authentication or granular access token with bypass 2fa enabled is required`。
 > 账号尚未开启 2FA，而 npm 现在要求发布必须 2FA。两条路：
