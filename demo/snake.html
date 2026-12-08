@@ -383,6 +383,7 @@
 
     .primary-btn:focus-visible,
     .ghost-btn:focus-visible,
+    .difficulty-btn:focus-visible,
     .dpad-btn:focus-visible {
       outline: 2px solid rgba(100, 245, 171, 0.72);
       outline-offset: 3px;
@@ -512,6 +513,42 @@
       cursor: not-allowed;
     }
 
+    .pause-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pause-glyph {
+      display: inline-flex;
+      width: 11px;
+      height: 11px;
+      flex: 0 0 auto;
+    }
+
+    .pause-glyph svg {
+      width: 11px;
+      height: 11px;
+      fill: currentColor;
+    }
+
+    .pause-glyph .glyph-play { display: none; }
+
+    .pause-btn.is-paused .glyph-pause { display: none; }
+    .pause-btn.is-paused .glyph-play { display: inline-block; }
+
+    body[data-game-state="running"] .pause-btn:not(:disabled) {
+      color: #dcfced;
+      border-color: rgba(100, 245, 171, 0.3);
+      background: rgba(100, 245, 171, 0.075);
+    }
+
+    body[data-game-state="paused"] .pause-btn:not(:disabled) {
+      color: #052116;
+      border-color: transparent;
+      background: var(--accent);
+    }
+
     .touch-controls {
       display: none;
       width: 156px;
@@ -570,17 +607,23 @@
       .score span { font-size: 8px; letter-spacing: 0.16em; }
       .score strong { font-size: 19px; }
       .board-wrap { width: 100%; border-radius: 17px; }
-      .overlay { padding: 20px; }
+      .overlay { padding: 16px; }
+      .overlay-copy { margin-bottom: 13px; font-size: 12px; line-height: 1.75; }
+      .overlay-hint { margin-top: 10px; }
+      .difficulty-picker { gap: 7px; margin-bottom: 14px; }
+      .difficulty-btn { min-width: 35px; padding: 5px 8px; }
       .shortcuts { display: none; }
       .bottom-bar { padding-top: 12px; gap: 8px; }
       .ghost-btn { padding: 7px 10px; font-size: 10.5px; }
+      .pause-btn { gap: 5px; }
     }
 
     @media (max-width: 390px) {
       .brand p { display: none; }
       .score { min-width: 58px; }
-      .overlay-copy { font-size: 12px; }
+      .overlay-copy { font-size: 11.5px; }
       .overlay h2 { font-size: 31px; }
+      .difficulty-note { display: none; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -632,6 +675,15 @@
           <p class="kicker" id="kicker">SNAKE · 01</p>
           <h2 id="overlayTitle">贪吃蛇</h2>
           <p class="overlay-copy" id="overlayCopy">吃掉果实，身体会越来越长。别撞墙，也别咬到自己。</p>
+          <div class="difficulty-picker" id="difficultyPicker" role="group" aria-label="游戏难度">
+            <span class="difficulty-label">难度</span>
+            <div class="difficulty-options">
+              <button class="difficulty-btn" type="button" data-difficulty="slow" aria-pressed="false">慢</button>
+              <button class="difficulty-btn is-active" type="button" data-difficulty="medium" aria-pressed="true">中</button>
+              <button class="difficulty-btn" type="button" data-difficulty="fast" aria-pressed="false">快</button>
+            </div>
+            <span class="difficulty-note" id="difficultyNote">经典</span>
+          </div>
           <button class="primary-btn" id="primaryBtn" type="button">
             <span id="primaryLabel">开始游戏</span>
             <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -662,7 +714,18 @@
         <kbd>Space</kbd><span>暂停</span>
       </div>
       <div class="actions">
-        <button class="ghost-btn" id="pauseBtn" type="button" disabled>暂停</button>
+        <button class="ghost-btn pause-btn" id="pauseBtn" type="button" disabled>
+          <span class="pause-glyph" aria-hidden="true">
+            <svg class="glyph-pause" viewBox="0 0 12 12">
+              <rect x="2.1" y="1.8" width="2.6" height="8.4" rx="1"/>
+              <rect x="7.3" y="1.8" width="2.6" height="8.4" rx="1"/>
+            </svg>
+            <svg class="glyph-play" viewBox="0 0 12 12">
+              <path d="M4 2.1 9.7 6 4 9.9Z"/>
+            </svg>
+          </span>
+          <span id="pauseLabel">暂停</span>
+        </button>
         <button class="ghost-btn" id="restartBtn" type="button">重新开始</button>
       </div>
     </footer>
@@ -685,19 +748,47 @@
       const primaryBtn = document.getElementById("primaryBtn");
       const primaryLabel = document.getElementById("primaryLabel");
       const pauseBtn = document.getElementById("pauseBtn");
+      const pauseLabel = document.getElementById("pauseLabel");
       const restartBtn = document.getElementById("restartBtn");
       const scoreValue = document.getElementById("scoreValue");
       const bestValue = document.getElementById("bestValue");
       const statusText = document.getElementById("statusText");
+      const difficultyPicker = document.getElementById("difficultyPicker");
+      const difficultyNote = document.getElementById("difficultyNote");
+      const difficultyButtons = Array.from(document.querySelectorAll("[data-difficulty]"));
       const live = document.getElementById("live");
 
       const GRID = 20;
-      const BASE_TICK = 132;
-      const MIN_TICK = 80;
-      const TICK_STEP = 8;
-      const FRUIT_PER_LEVEL = 4;
       const SCORE_PER_FRUIT = 10;
       const TAU = Math.PI * 2;
+      const DEFAULT_DIFFICULTY = "medium";
+      const DIFFICULTY_KEYS = ["slow", "medium", "fast"];
+      const DIFFICULTIES = {
+        slow: {
+          label: "慢",
+          note: "悠闲",
+          baseTick: 180,
+          minTick: 112,
+          speedEvery: 5,
+          speedStep: 8
+        },
+        medium: {
+          label: "中",
+          note: "经典",
+          baseTick: 132,
+          minTick: 80,
+          speedEvery: 4,
+          speedStep: 8
+        },
+        fast: {
+          label: "快",
+          note: "极限",
+          baseTick: 94,
+          minTick: 58,
+          speedEvery: 3,
+          speedStep: 6
+        }
+      };
 
       const DIR = {
         up: { x: 0, y: -1 },
@@ -732,7 +823,8 @@
       let food = null;
       let score = 0;
       let eaten = 0;
-      let tickMs = BASE_TICK;
+      let difficulty = loadDifficulty();
+      let tickMs = DIFFICULTIES[difficulty].baseTick;
       let best = loadBest();
       let roundStartBest = best;
       let newRecord = false;
@@ -761,6 +853,44 @@
         } catch (error) {
           /* localStorage may be unavailable for local files. */
         }
+      }
+
+      function loadDifficulty() {
+        try {
+          const saved = window.localStorage.getItem("snake.difficulty.v1");
+          return DIFFICULTY_KEYS.includes(saved) ? saved : DEFAULT_DIFFICULTY;
+        } catch (error) {
+          return DEFAULT_DIFFICULTY;
+        }
+      }
+
+      function saveDifficulty() {
+        try {
+          window.localStorage.setItem("snake.difficulty.v1", difficulty);
+        } catch (error) {
+          /* localStorage may be unavailable for local files. */
+        }
+      }
+
+      function applyDifficultyUI() {
+        difficultyButtons.forEach(button => {
+          const isActive = button.dataset.difficulty === difficulty;
+          button.classList.toggle("is-active", isActive);
+          button.setAttribute("aria-pressed", String(isActive));
+          button.disabled = mode === "running" || mode === "paused";
+        });
+        difficultyNote.textContent = DIFFICULTIES[difficulty].note;
+      }
+
+      function setDifficulty(next) {
+        if (!DIFFICULTIES[next] || next === difficulty) return;
+        if (mode === "running" || mode === "paused") return;
+
+        difficulty = next;
+        saveDifficulty();
+        applyDifficultyUI();
+        syncUI();
+        announce(`难度已切换为${DIFFICULTIES[difficulty].label}速`);
       }
 
       function resizeCanvas() {
