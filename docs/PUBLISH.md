@@ -9,8 +9,8 @@
 | 包名 `dsh-ai-work-pip` | ✅ 在 npm 上未被占用（2026-12-08 查） |
 | 版本 | `0.1.0`（未发布） |
 | 许可证 | MIT（`LICENSE`） |
-| 仓库 | ✅ 本地 git 已初始化，1 个提交；**没有 remote** |
-| npm 登录 | ❌ 未登录（`npm whoami` → `ENEEDAUTH`） |
+| 仓库 | ✅ 本地 git 已初始化并提交；remote 已指向 `github.com/quoteP/dsh-ai-work-pip`，**尚未 push（缺凭据）** |
+| npm 登录 | ✅ 已登录（`npm whoami` → `quote_p`） |
 | GitHub CLI | ❌ 未安装（`gh` 不在 PATH） |
 | 打包校验 | `npm pack --dry-run` 通过（见下） |
 
@@ -33,6 +33,12 @@ git push -u origin main        # 默认分支可能是 master，按实际来
 > 建议在 GitHub 仓库设置里加上 topics：`dsh-plugin`、`deepseek-harness`、`picture-in-picture`。
 
 ## 2. npm
+
+> **2026-12-08 实测**：`npm publish` 返回 `403 ... Two-factor authentication or granular access token with bypass 2fa enabled is required`。
+> 账号尚未开启 2FA，而 npm 现在要求发布必须 2FA。两条路：
+> 1. 在 npm 账号设置里**开启 2FA**，然后本机终端执行 `npm publish` 并在提示时输入 6 位 OTP；
+> 2. 或用带 **bypass 2FA** 的 granular token（风险更高，不推荐长期使用）。
+> 本会话的 shell 是非交互的，无法接收 OTP，所以这一步需要你本人在 PowerShell 里跑。
 
 ```bash
 npm adduser            # 交互式，账号密码只能你本人输入
