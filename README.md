@@ -22,11 +22,12 @@
 | 想回看上一屏 | 摘要行「最近 N」保留最近五帧，点开是缩略条，可「返回实时」 |
 | 多开的页面找不到 | 标题栏「×N」点开滚动列表直接切页；行尾 × 可关掉该页 |
 | Agent 不走浏览器时 | 显示它最近一次的工具截图（整机快照），标出工具名与时间 |
+| 不想装浏览器视图 | 只装本插件也能跑：整机快照模式，页脚标注「仅快照模式」 |
 | 想叫停，或补一句 | 「介入」发一句话（填进草稿并发送），或二次确认后停止运行 |
 | 切到别的应用 | 置顶（视频 PiP / 文档 PiP），小窗真的浮在上面 |
 | 明暗主题切换 | 颜色跟随 DSH 主题，系统浮动窗会重新取色 |
 
-> **前置依赖**：必须先安装 `@linxin666/dsh-client-ui-browser-view`（提供浏览器与画面流）。本插件只订阅它的画面，**自己不起浏览器**；没装它时浮窗不会出现（控制台会有一条一次性的提示）。
+> **可选增强**：装上 `@linxin666/dsh-client-ui-browser-view` 得到**实时浏览器画面**；不装也能用——浮窗退化为「整机快照模式」，显示 Agent 最近一次的工具截图（computer use / 截图 / 读图），页脚会标注「仅快照模式」。本插件不 import 它的任何代码，只读取它发布的只读路由与帧流。
 > **权限与数据**：只读；只走 loopback；不上传任何页面数据；不转发鼠标键盘。
 
 > English: **AI work picture-in-picture** — a floating window that mirrors what the agent is doing in the DSH Web GUI: the live browser, the newest machine screenshot, tab switching and human intervention, without opening the sidebar. Read-only, loopback-only, no page data leaves the machine.

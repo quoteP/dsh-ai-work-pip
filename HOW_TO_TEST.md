@@ -185,7 +185,19 @@ browser_navigate("https://example.com")
 
 **注意**：上游把"人选的页面"视为锁定，之后 Agent 切标签页不会再把浮窗带走；关掉该页或重启浏览器恢复自动跟随。
 
-## 24. 回滚（不通过时）
+## 24. 独立模式（没有浏览器视图）
+
+**快捷验证**：`node scripts/check-offline.mjs` —— 在真实页面里模拟上游 404 + 帧流不可用，应看到：
+
+```
+after: {"source":"snapshot","trace":"整机快照","hint":"仅快照模式","visible":true}
+```
+
+**手动验证**：停用（或卸载）`@linxin666/dsh-client-ui-browser-view` → 重启 DSH → 让 Agent 做一次会产生截图的动作（例如 `read_image` 或 computer use）。
+
+**应该看到**：浮窗出现，显示那张截图；摘要行「整机快照」，页脚「仅快照模式」；没有浏览器时窗口不会凭空出现（无快照就保持隐藏）。
+
+## 25. 回滚（不通过时）
 
 ```text
 plugin_manager remove_bundle  target=dsh-ai-work-pip
