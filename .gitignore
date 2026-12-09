@@ -4,3 +4,6 @@ node_modules/
 .DS_Store
 Thumbs.db
 docs/media/frames*/
+tmp-*.mjs
+AGENTS.md
+MEMORY.md
