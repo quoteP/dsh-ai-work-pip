@@ -6,6 +6,12 @@
 
 ---
 
+## [Unreleased]
+
+- 新增（B 阶段 · 借出真实窗口）：`Browser.windowBounds({x,y,width,height})` 用 `Browser.getWindowForTarget` + `Browser.setWindowBounds` 摆放可见 Chromium 窗口，`Browser.focusWindow()` 用 `Page.bringToFront` 抢焦点；配套 loopback 路由 `POST /api/ai-work-pip-browser/window-bounds` 与 `POST /api/ai-work-pip-browser/focus-window`（仅 127.0.0.1/::1、仅 POST）。headless 下两者都返回 `{ok:false, reason:'headless'}`，不抛错；`state()` 增加 `canFocusWindow`，浮窗只在有真实窗口时显示「聚焦浏览器窗口」按钮。
+- 新增：headful 下视口随窗口变化，`screenshot` / 帧消息上报真实视口尺寸（headless 仍固定 `width` × `height`）。
+- 新增：配置项 `keepProfile`（默认 `false`）。为 `true` 时复用固定 profile 目录 `%DSH_HOME%\ai-work-pip\profile`（`DSH_HOME` 缺省 `%USERPROFILE%\.dsh`），关闭浏览器不删目录、下次启动的孤儿清理也不删它（只清理孤儿进程），登录态可跨重启保留；被其它在跑宿主占用时回退到 `<profile>.host-<pid>`；为 `false` 时保持原行为（`%TEMP%` 随机目录、关闭后删除）。
+
 ## [0.1.1] — 2026-12-09
 
 仅通过 GitHub 与 DSH 插件市场分发，npm 发布暂停（0.1.0 保留，不再更新）。

@@ -193,25 +193,29 @@ React 浮窗（shell.overlay，z-index 1000）
 `%USERPROFILE%\.dsh\ai-work-pip.config.json`
 
 ```json
-{ "headless": true, "width": 1280, "height": 800, "quality": 72 }
+{ "headless": true, "width": 1280, "height": 800, "quality": 72, "keepProfile": false }
 ```
 
 | 字段 | 默认 | 说明 |
 | --- | --- | --- |
-| `headless` | `true` | 无头运行，屏幕里不出现 Chrome 窗口 |
-| `width` / `height` | `1280` / `800` | 视口与帧流尺寸 |
+| `headless` | `true` | 无头运行，屏幕里不出现 Chrome 窗口；设为 `false` 时窗口可见、可直接操作（「借出真实窗口」） |
+| `width` / `height` | `1280` / `800` | 无头模式下的视口与帧流尺寸（有头模式随窗口自动变化） |
 | `quality` | `72` | 帧流 JPEG 质量（1–90） |
 | `chromePath` | 空（自动探测） | 指定 Chrome/Edge 可执行文件；找不到浏览器时用它 |
+| `keepProfile` | `false` | 为 `true` 时复用固定 profile（`~/.dsh/ai-work-pip/profile`），登录态跨重启保留 |
 
-也支持环境变量 `AI_WORK_PIP_HEADLESS` / `AI_WORK_PIP_WIDTH` / `AI_WORK_PIP_HEIGHT` / `AI_WORK_PIP_QUALITY` 覆盖文件。
+也支持环境变量 `AI_WORK_PIP_HEADLESS` / `AI_WORK_PIP_WIDTH` / `AI_WORK_PIP_HEIGHT` / `AI_WORK_PIP_QUALITY` / `AI_WORK_PIP_KEEP_PROFILE` 覆盖文件。
+
+> 有头模式下浮窗标题栏会多出一个「聚焦浏览器窗口」按钮，用来把借出的窗口带到前台。
 
 ## 安装
 
 ```bash
-npm i dsh-ai-work-pip          # 已发布；也可在插件页搜索安装
+git clone https://github.com/quoteP/dsh-ai-work-pip.git
+dsh plugin add "<本仓库路径>"
 ```
 
-本地开发用目录安装：`dsh plugin add <本仓库路径>`。发布记录与账号侧说明见 [PUBLISH](./docs/PUBLISH.md)。
+npm 发布已暂停（0.1.0 保留），后续只通过 GitHub 与 DSH 插件市场分发。发布记录与账号侧说明见 [PUBLISH](./docs/PUBLISH.md)。
 
 ## 安装 / 卸载
 
