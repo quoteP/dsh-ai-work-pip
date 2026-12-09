@@ -15,6 +15,8 @@
 
 ### Added
 
+- 自带浏览器补齐三项关键能力：**多标签**（`browser_tabs` 列出/切换/关闭，`browser_navigate` 支持 `new_tab`）、**ref 定位**（`browser_snapshot` 给每个可操作元素打 `[e3]` 标记，`browser_click`/`browser_type` 直接吃 ref）、**截图工具**（`browser_screenshot` 经宿主附件服务返回真实图片块）。`browser_type` 改用原生 setter + input/change 事件，兼容 React 受控输入。
+
 - **自带浏览器**：宿主半区新增 `lib/browser.js`（私有 Chromium，临时 profile + OS 分配端口 + CDP screencast）与 `lib/index.js`（loopback 状态路由、WS 帧流、6 个浏览器工具）。浏览器视图插件缺失时，客户端自动回退到这一路，实时画面与浏览器操作不再依赖它。
 
 - **独立模式**：浏览器视图插件从"前置依赖"降级为"可选增强"。没装它时浮窗仍可用——只靠会话里的工具截图（整机快照），页脚标注「仅快照模式」；新增 `scripts/check-offline.mjs` 用于在真实页面里模拟上游缺失并断言降级行为。
