@@ -90,8 +90,14 @@ class Client {
     this.socket = socket;
     this.nextId = 0;
     this.pending = new Map();
+    /** WebSocket frames the page sent, used to prove takeover input left the client. */
+    this.sent = [];
     socket.on('message', (raw) => {
       const message = JSON.parse(String(raw));
+      if (message.method === 'Network.webSocketFrameSent' && message.params?.response?.payloadData !== undefined) {
+        this.sent.push(String(message.params.response.payloadData));
+        return;
+      }
       if (message.id !== undefined && this.pending.has(message.id)) {
         this.pending.get(message.id)(message);
         this.pending.delete(message.id);
@@ -211,6 +217,38 @@ async function main() {
     const afterRestart = await (await fetch(`${GUI.replace(/\/$/, '')}/api/ai-work-pip-browser/state`)).json();
     if (afterRestart?.state?.running !== true) fail('restart did not bring the browser back');
     ok('restart control brought the browser back');
+
+    // fullscreen takeover: double-click the picture, then leave with Escape
+    const stage = await client.rect('[data-dsh-part="pip-stage"]');
+    if (stage === null) fail('stage missing');
+    const sx = Math.round(stage.x);
+    const sy = Math.round(stage.y);
+    for (let i = 0; i < 2; i += 1) {
+      await client.send('Input.dispatchMouseEvent', { type: 'mousePressed', x: sx, y: sy, button: 'left', buttons: 1, clickCount: i + 1 });
+      await client.send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: sx, y: sy, button: 'left', buttons: 0, clickCount: i + 1 });
+      await sleep(90);
+    }
+    await sleep(600);
+    const fullState = await client.eval("JSON.stringify({ root: !!document.querySelector('[data-pip-fullscreen=\"true\"]'), takeover: !!document.querySelector('[data-pip-takeover]') })");
+    const full = JSON.parse(fullState || '{}');
+    if (full.root !== true) fail('double-click did not enter fullscreen');
+    if (full.takeover !== true) fail('fullscreen has no takeover layer');
+    ok('double-click entered fullscreen takeover');
+    await client.send('Input.dispatchMouseEvent', { type: 'mousePressed', x: sx, y: sy, button: 'left', buttons: 1, clickCount: 1 });
+    await client.send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: sx, y: sy, button: 'left', buttons: 0, clickCount: 1 });
+    await client.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'a', code: 'KeyA', windowsVirtualKeyCode: 65, nativeVirtualKeyCode: 65, text: 'a' });
+    await client.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'a', code: 'KeyA', windowsVirtualKeyCode: 65, nativeVirtualKeyCode: 65 });
+    await sleep(600);
+    if (!client.sent.some((frame) => frame.includes('"kind":"pointer"'))) fail('fullscreen click was not forwarded');
+    if (!client.sent.some((frame) => frame.includes('"kind":"key"'))) fail('fullscreen key was not forwarded');
+    ok('takeover click and key left the client');
+    const fullShot = await client.send('Page.captureScreenshot', { format: 'png' });
+    if (fullShot.result?.data) fs.writeFileSync('docs/media/ui-takeover.png', Buffer.from(fullShot.result.data, 'base64'));
+    await client.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27, nativeVirtualKeyCode: 27 });
+    await client.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27, nativeVirtualKeyCode: 27 });
+    await sleep(500);
+    if ((await client.eval("!!document.querySelector('[data-pip-fullscreen=\"true\"]')")) !== false) fail('Escape did not leave fullscreen');
+    ok('Escape left fullscreen');
 
     const shot = await client.send('Page.captureScreenshot', { format: 'png' });
     if (shot.result?.data) {
