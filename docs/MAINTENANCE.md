@@ -21,6 +21,12 @@
 | `scripts/verify.mjs` | 每次改完必跑（自动 8 项） |
 | 本文 | 排期、版本、风险、路线图 |
 
+## 1.5 Token 开销
+
+长会话的每次请求都会重发整段上下文。2026-12-09 实测：`session-9fdd` 单次请求 `cacheReadTokens 688,640`（约 689K tokens 的 prompt），而本插件的 6 个工具定义加一次 snapshot 输出只有约 2K tokens（0.3%）。
+
+**根因**：profile 里 `dsh-compaction-basic` 与 `dsh-command-compact` 原本是关闭的，长会话从不压缩，历史无限增长。已启用两者；长任务建议开新会话。
+
 ## 2. 版本与发布
 
 **不要为每次改动开版本。** 平时所有改动写进 `[Unreleased]`；只有准备对外发布时才切版本号——版本号是给使用者的承诺，不是提交计数器。
