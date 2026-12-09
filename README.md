@@ -28,7 +28,7 @@
 | 切到别的应用 | 置顶（视频 PiP / 文档 PiP），小窗真的浮在上面 |
 | 明暗主题切换 | 颜色跟随 DSH 主题，系统浮动窗会重新取色 |
 
-> **可选增强**：装了 `@linxin666/dsh-client-ui-browser-view` 就直接用它的浏览器；**没装也没关系**——本插件自带一个私有 Chromium（`lib/browser.js`，临时 profile、OS 分配端口、CDP 截流），并提供 `browser_navigate` / `browser_snapshot` / `browser_click` / `browser_type` / `browser_press` / `browser_scroll` 六个工具，画面照样实时。连截图都没有时，才退到「仅快照模式」。
+> **可选增强**（上游被禁用时网关会回 401，客户端对任何非 2xx 都回退到自带浏览器）：装了 `@linxin666/dsh-client-ui-browser-view` 就直接用它的浏览器；**没装也没关系**——本插件自带一个私有 Chromium（`lib/browser.js`，临时 profile、OS 分配端口、CDP 截流），并提供 `browser_navigate` / `browser_snapshot` / `browser_click` / `browser_type` / `browser_press` / `browser_scroll` 六个工具，画面照样实时。连截图都没有时，才退到「仅快照模式」。
 > **权限与数据**：只读；只走 loopback；不上传任何页面数据；不转发鼠标键盘。
 
 > English: **AI work picture-in-picture** — a floating window that mirrors what the agent is doing in the DSH Web GUI: the live browser, the newest machine screenshot, tab switching and human intervention, without opening the sidebar. Read-only, loopback-only, no page data leaves the machine.
