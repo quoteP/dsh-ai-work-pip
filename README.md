@@ -182,6 +182,24 @@ React 浮窗（shell.overlay，z-index 1000）
 - 状态路由与 socket 都是宿主声明的 **anonymous + loopback-only** 路由，页面同源即可访问。
 - 浏览器视图升级若改了协议版本或路由，浮窗会**隐藏**并在控制台留一条点名契约的诊断，而不是半死不活；修法是照 [`docs/UPSTREAM-CONTRACT.md`](docs/UPSTREAM-CONTRACT.md) 第 6 节核对、改 `UPSTREAM` 那一段。
 
+## 配置
+
+不需要改代码，写一个文件即可（重启插件后生效）：
+
+`%USERPROFILE%\.dsh\ai-work-pip.config.json`
+
+```json
+{ "headless": true, "width": 1280, "height": 800, "quality": 72 }
+```
+
+| 字段 | 默认 | 说明 |
+| --- | --- | --- |
+| `headless` | `true` | 无头运行，屏幕里不出现 Chrome 窗口 |
+| `width` / `height` | `1280` / `800` | 视口与帧流尺寸 |
+| `quality` | `72` | 帧流 JPEG 质量（1–90） |
+
+也支持环境变量 `AI_WORK_PIP_HEADLESS` / `AI_WORK_PIP_WIDTH` / `AI_WORK_PIP_HEIGHT` / `AI_WORK_PIP_QUALITY` 覆盖文件。
+
 ## 安装
 
 ```bash

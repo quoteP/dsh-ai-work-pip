@@ -15,6 +15,11 @@
 
 ### Added
 
+- 设置：`~/.dsh/ai-work-pip.config.json`（headless / 宽高 / 画质）+ 同名环境变量覆盖。
+- `browser_press` 支持 Delete/Insert/Home/End/PageUp/PageDown/F1–F12 与 ctrl/shift/alt/meta 修饰键。
+- 浮窗新增「重启自带浏览器」按钮（仅自带浏览器模式）与页面错误角标（⚠ n）。
+- 宿主崩溃后残留的 Chrome 会被 `dsh.pid` 记录并在下次启动时清理（先校验命令行再 kill）。
+
 - 自带浏览器改为 **headless**（`--headless=new`）：屏幕不会弹出 Chrome 窗口，画面只在浮窗里；`browser_console` 工具读取 console 输出、页面异常与 4xx/5xx/加载失败。
 
 - 自带浏览器补齐三项关键能力：**多标签**（`browser_tabs` 列出/切换/关闭，`browser_navigate` 支持 `new_tab`）、**ref 定位**（`browser_snapshot` 给每个可操作元素打 `[e3]` 标记，`browser_click`/`browser_type` 直接吃 ref）、**截图工具**（`browser_screenshot` 经宿主附件服务返回真实图片块）。`browser_type` 改用原生 setter + input/change 事件，兼容 React 受控输入。
