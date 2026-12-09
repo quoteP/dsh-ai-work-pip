@@ -22,12 +22,13 @@
 | 想回看上一屏 | 摘要行「最近 N」保留最近五帧，点开是缩略条，可「返回实时」 |
 | 多开的页面找不到 | 标题栏「×N」点开滚动列表直接切页；行尾 × 可关掉该页 |
 | Agent 不走浏览器时 | 显示它最近一次的工具截图（整机快照），标出工具名与时间 |
-| 不想装浏览器视图 | 只装本插件也能跑：整机快照模式，页脚标注「仅快照模式」 |
+| 不想装浏览器视图 | 只装本插件也能跑：**自带浏览器**（插件自己起一个私有 Chromium，实时画面 + 浏览器工具） |
+| 完全没有浏览器时 | 退到整机快照模式，页脚标注「仅快照模式」 |
 | 想叫停，或补一句 | 「介入」发一句话（填进草稿并发送），或二次确认后停止运行 |
 | 切到别的应用 | 置顶（视频 PiP / 文档 PiP），小窗真的浮在上面 |
 | 明暗主题切换 | 颜色跟随 DSH 主题，系统浮动窗会重新取色 |
 
-> **可选增强**：装上 `@linxin666/dsh-client-ui-browser-view` 得到**实时浏览器画面**；不装也能用——浮窗退化为「整机快照模式」，显示 Agent 最近一次的工具截图（computer use / 截图 / 读图），页脚会标注「仅快照模式」。本插件不 import 它的任何代码，只读取它发布的只读路由与帧流。
+> **可选增强**：装了 `@linxin666/dsh-client-ui-browser-view` 就直接用它的浏览器；**没装也没关系**——本插件自带一个私有 Chromium（`lib/browser.js`，临时 profile、OS 分配端口、CDP 截流），并提供 `browser_navigate` / `browser_snapshot` / `browser_click` / `browser_type` / `browser_press` / `browser_scroll` 六个工具，画面照样实时。连截图都没有时，才退到「仅快照模式」。
 > **权限与数据**：只读；只走 loopback；不上传任何页面数据；不转发鼠标键盘。
 
 > English: **AI work picture-in-picture** — a floating window that mirrors what the agent is doing in the DSH Web GUI: the live browser, the newest machine screenshot, tab switching and human intervention, without opening the sidebar. Read-only, loopback-only, no page data leaves the machine.
