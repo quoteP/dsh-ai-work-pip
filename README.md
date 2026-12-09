@@ -182,6 +182,10 @@ React 浮窗（shell.overlay，z-index 1000）
 - 状态路由与 socket 都是宿主声明的 **anonymous + loopback-only** 路由，页面同源即可访问。
 - 浏览器视图升级若改了协议版本或路由，浮窗会**隐藏**并在控制台留一条点名契约的诊断，而不是半死不活；修法是照 [`docs/UPSTREAM-CONTRACT.md`](docs/UPSTREAM-CONTRACT.md) 第 6 节核对、改 `UPSTREAM` 那一段。
 
+## 本地 UI 冒烟
+
+`node scripts/ui-smoke.mjs` 会用本机凭据造一个只读会话 cookie，在无头 Chrome 里真正打开 GUI，验证浮窗渲染、`×N`、切页、关页、重启按钮，并保存截图到 `docs/media/ui-smoke.png`。仅在开发机运行（读取本机 `~/.dsh/.credentials.yaml`，不打印任何密钥）。
+
 ## 配置
 
 不需要改代码，写一个文件即可（重启插件后生效）：
@@ -197,6 +201,7 @@ React 浮窗（shell.overlay，z-index 1000）
 | `headless` | `true` | 无头运行，屏幕里不出现 Chrome 窗口 |
 | `width` / `height` | `1280` / `800` | 视口与帧流尺寸 |
 | `quality` | `72` | 帧流 JPEG 质量（1–90） |
+| `chromePath` | 空（自动探测） | 指定 Chrome/Edge 可执行文件；找不到浏览器时用它 |
 
 也支持环境变量 `AI_WORK_PIP_HEADLESS` / `AI_WORK_PIP_WIDTH` / `AI_WORK_PIP_HEIGHT` / `AI_WORK_PIP_QUALITY` 覆盖文件。
 

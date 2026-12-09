@@ -52,6 +52,10 @@
 
 ### Fixed
 
+- **自带浏览器模式没有实时画面**：`connectStream` 虽然接收了 socket 路径参数，`socketUrl()` 却始终拼 browser-view 的路径，导致帧流永远连不上、`×N` 的切页/关页也发不出去。现在传入的路径真正生效（这是切页点击无效的根因）。
+- 孤儿清理会**误杀仍在运行的宿主浏览器**：`dsh.pid` 现在记录 `{host, chrome}`，只有宿主进程已死才清理；有活动宿主时直接跳过。
+- Chrome 探测扩展：`ProgramFiles`/`ProgramFiles(x86)`/`LOCALAPPDATA` 下的 Chrome 与 Edge、macOS/Linux 常见路径、`where chrome` 兜底；支持 `chromePath` 配置与 `AI_WORK_PIP_CHROME_PATH` 环境变量。
+
 - 启动就多出一个 `about:blank` 标签：启动参数里带了 `about:blank`，`Target.createTarget` 又建了一个；改为**接管 Chrome 已有的页面**，只在空 profile 时才新建。
 - 轮询状态就弹 Chrome 窗口：状态接口不再触发启动，改为**首次工具调用**才启动（按需）。
 
