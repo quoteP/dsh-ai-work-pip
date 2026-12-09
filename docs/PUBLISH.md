@@ -80,3 +80,12 @@ dsh plugin add dsh-ai-work-pip        # 或插件页搜索安装
 ## 6. 回滚
 
 发布 72 小时内可 `npm unpublish dsh-ai-work-pip@0.1.0 --force`；更推荐发一个 patch 版本修复。
+
+## DSH 插件市场提交（2026-12-09）
+
+- Issue：https://github.com/2BingLing/dsh-market/issues/499
+- 标题：插件提交：AI 工作画中画（dsh-ai-work-pip 0.1.1）
+- 方式：浏览器 manual（fine-grained token 对他人公开仓库只有只读权限，无法用 API 建 issue）
+- 正文来源：docs/MARKET-SUBMIT-0.1.1.md
+- 坑：PowerShell `Get-Content -Raw | Set-Clipboard` 按 ANSI 读取导致中文乱码；改为 `[System.IO.File]::ReadAllText(path, UTF8)` 后正常。
+- npm 已暂停，仅 GitHub 分发。
