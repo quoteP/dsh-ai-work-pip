@@ -182,6 +182,14 @@ React 浮窗（shell.overlay，z-index 1000）
 - 状态路由与 socket 都是宿主声明的 **anonymous + loopback-only** 路由，页面同源即可访问。
 - 浏览器视图升级若改了协议版本或路由，浮窗会**隐藏**并在控制台留一条点名契约的诊断，而不是半死不活；修法是照 [`docs/UPSTREAM-CONTRACT.md`](docs/UPSTREAM-CONTRACT.md) 第 6 节核对、改 `UPSTREAM` 那一段。
 
+## 全屏接管（像虚拟机那样操作页面）
+
+双击浮窗画面进入**全屏接管**：画面铺满整个视口，此后你的**点击、输入、滚动、粘贴、中文输入法**都会通过 CDP 直接送给页面，页面获得真实的焦点和键盘行为。
+
+- 退出：`Esc`，或标题栏的全屏按钮；
+- 只读与接管的边界：非全屏时永远只读，只有全屏覆盖层会转发输入；
+- 适合「Agent 先打开页面，人来填表单/登录/点确认」的半自动场景。
+
 ## 本地 UI 冒烟
 
 `node scripts/ui-smoke.mjs` 会用本机凭据造一个只读会话 cookie，在无头 Chrome 里真正打开 GUI，验证浮窗渲染、`×N`、切页、关页、重启按钮，并保存截图到 `docs/media/ui-smoke.png`。仅在开发机运行（读取本机 `~/.dsh/.credentials.yaml`，不打印任何密钥）。

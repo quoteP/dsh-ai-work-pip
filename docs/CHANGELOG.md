@@ -15,6 +15,8 @@
 
 ### Added
 
+- **全屏接管**：双击浮窗画面进入全屏；点击/输入/滚动/粘贴/中文输入通过 WS → CDP `Input` 直达页面（`pointer` / `key` / `text` / `scroll` 四类消息）。`Esc` 退出。冒烟脚本新增断言：双击进入、覆盖层存在、点击与按键确实从客户端发出、`Esc` 退出。
+
 - 设置：`~/.dsh/ai-work-pip.config.json`（headless / 宽高 / 画质）+ 同名环境变量覆盖。
 - `browser_press` 支持 Delete/Insert/Home/End/PageUp/PageDown/F1–F12 与 ctrl/shift/alt/meta 修饰键。
 - 浮窗新增「重启自带浏览器」按钮（仅自带浏览器模式）与页面错误角标（⚠ n）。
