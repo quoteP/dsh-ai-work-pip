@@ -8,6 +8,11 @@
 
 ## [Unreleased]
 
+- 新增：`GET /api/ai-work-pip-browser/health` 诊断端点（Chrome 版本、profile 路径、运行时长、标签数、headless/keepProfile）。
+- 修复：`browser_screenshot` 在宿主没有附件服务时不再整条工具失败，改为返回 `saved:false` 与原因；截图尺寸以附件返回的 width/height 为准。
+- 修复：manifest 补顶层 `engines.dsh`（`dsh.engines.dsh` 保留），兼容只认顶层的 loader。
+- 修复：帧流看门狗——30 秒没有新帧时先补一次 `request-frame`，仍无帧则重建 socket，避免"画面停在 N 秒前"永久卡住。
+- 回归：`scripts/test-screenshot-degraded.mjs`（无附件服务时的降级）。
 - （开发中）
 
 ## [0.1.2] — 2026-12-10
