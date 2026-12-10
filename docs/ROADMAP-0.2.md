@@ -2,6 +2,17 @@
 
 基线：0.1.2（`7e7eb9a`）。依据：[docs/RESEARCH-0.2.md](RESEARCH-0.2.md)（codex-research 调研，含证据）。本文替换草案，草案里的"待确认"已全部有答案。
 
+## 进度（2026-12-10）
+
+- ✅ P0-3 `browser_screenshot` 无附件服务时降级（`scripts/test-screenshot-degraded.mjs` 7/7）
+- ✅ P0-4 manifest 补顶层 `engines.dsh`
+- ✅ P1-4 帧流看门狗（30s 补帧 → 仍无帧重建 socket）
+- ✅ P1-5 `GET /api/ai-work-pip-browser/health`
+- ⛔ P0-1 / P0-2 市场与 npm：**已决定只走 GitHub，不做**（`docs/MARKET-*.md` 归档）
+- ⏳ P0-5 headful 真机走查（需要用户改配置重启）
+- ⏳ P1-1 右栏 tab 面板（下一轮：先读 tab-registry 契约并抽帧流组件，不草率开工）
+
+
 ## 一、调研结论摘要
 
 | 问题 | 结论 | 影响 |
