@@ -86,7 +86,9 @@
 | **A 借出真实窗口**：`headless:false`（已支持）+ 宿主 `Browser.getWindowForTarget` / `Browser.setWindowBounds` / `Page.bringToFront` | 1–1.5 人日 | 原生键鼠、原生 IME、文件选择框、新 window、alert —— **全都能用** | 屏幕上真的出现一个 Chrome 窗口；需保留 profile 才有 cookie |
 | B 现状：窗口最大化 + 只读浮窗 | 0 | 只能看 | 人点不进去；"看着能点"容易误解 |
 | C 页内接管层（比例 → CDP 像素派发） | 3.5–4 人日（click） + 2.5（键） | 人可点可输 | screencast 看不见原生 UI；IME 要自建；每类页面都要重验；失败是**静默**的 |
-| D 独立 BrowserWindow / 浏览器内嵌 | 不可行 | — | 宿主非主进程；平台没有插件右栏槽位（`docs/RELEASE-PLAN.md` C3） |
+| D 独立 BrowserWindow / 浏览器内嵌 | 不可行 | — | 宿主非主进程；Electron 帧/窗口控制不可达（`docs/FULLSCREEN-PLAN.md` §六） |
+
+> **更正（2026-12-10，见 `docs/RESEARCH-0.2.md`）**：本节曾写"平台没有插件右栏槽位"，此结论**错误**。右栏 tab 有入口：`ctx.reflect.provide('sidebarRightTabs')` + slot `sidebar.right.pane.tab`，`dsh-better-sidebar` 已在用该注册方式。右栏面板是可行的 P1 项。
 
 **建议**：A 做成主路径（P1），C 降级为"门后可选"（P4/P5），B 保留默认。若 A 验收通过、且没有"页面必须留在 headless 里"的真实理由，C 可以不做。
 
@@ -302,7 +304,7 @@ SourceAdapter = {
 ## 五、明确"不做什么"
 
 1. **不做 Electron 独立 BrowserWindow / always-on-top 原生窗**：宿主不是主进程（§1.2-1 实测），平台封死。
-2. **不做浏览器内嵌 / 右栏插件 tab**：平台没有给插件注册右栏槽位（`docs/RELEASE-PLAN.md` C3）。
+2. ~~不做浏览器内嵌 / 右栏插件 tab~~ **已更正**：右栏 tab 有注册入口（`sidebarRightTabs` + `sidebar.right.pane.tab`），列入 0.2 的 P1-1。
 3. **不给上游 browser-view 加输入通道**：越界改他人契约，且会钉住 `selectionPinned` 语义。
 4. **不做 WebRTC/VNC 式远控**：与"只读小窗"定位不符，代码量与风险最差。
 5. **不承诺"接管一切页面"**：canvas / 地图 / 视频 / 原生 UI 一律不承诺，写进 README。
