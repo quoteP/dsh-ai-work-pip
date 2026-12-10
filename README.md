@@ -28,8 +28,8 @@
 | 切到别的应用 | 置顶（视频 PiP / 文档 PiP），小窗真的浮在上面 |
 | 明暗主题切换 | 颜色跟随 DSH 主题，系统浮动窗会重新取色 |
 
-> **可选增强**（上游被禁用时网关会回 401，客户端对任何非 2xx 都回退到自带浏览器）：装了 `@linxin666/dsh-client-ui-browser-view` 就直接用它的浏览器；**没装也没关系**——本插件自带一个私有 Chromium（`lib/browser.js`，临时 profile、OS 分配端口、CDP 截流），并提供 9 个工具（多一个 `browser_console` 看 console/异常/失败请求）（`browser_navigate` / `browser_snapshot`（带 ref）/ `browser_click` / `browser_type` / `browser_press` / `browser_scroll` / `browser_tabs` / `browser_screenshot`），**headless**（不弹窗，画面只在浮窗）、多标签、ref 定位、真实图片截图都有，画面照样实时。连截图都没有时，才退到「仅快照模式」。
-> **权限与数据**：只读；只走 loopback；不上传任何页面数据；不转发鼠标键盘。
+> **可选增强**（上游被禁用时网关会回 401，客户端对任何非 2xx 都回退到自带浏览器）：装了 `@linxin666/dsh-client-ui-browser-view` 就直接用它的浏览器；**没装也没关系**——本插件自带一个私有 Chromium（`lib/browser.js`，临时 profile、OS 分配端口、CDP 截流），并提供 9 个工具：`browser_navigate` / `browser_snapshot`（稳定 ref）/ `browser_click` / `browser_type` / `browser_press` / `browser_scroll` / `browser_tabs` / `browser_console`（console / 异常 / 失败请求）/ `browser_screenshot`。**headless**（不弹窗，画面只在浮窗）、多标签、ref 定位、真实图片截图都有，画面照样实时。连截图都没有时，才退到「仅快照模式」。
+> **权限与数据**：只读；只走 loopback；不上传任何页面数据；不转发鼠标键盘。「选择元素」只取元素 ref 交给 Agent，点击本身不会传给网页。
 
 > English: **AI work picture-in-picture** — a floating window that mirrors what the agent is doing in the DSH Web GUI: the live browser, the newest machine screenshot, tab switching and human intervention, without opening the sidebar. Read-only, loopback-only, no page data leaves the machine.
 
@@ -100,6 +100,10 @@
 | 标题右侧 `×2` | 浏览器当前标签页数量（可悬停看完整说明） |
 | 断流时 | 画面变暗 60%，右上角出现「画面不可用」小徽标，鼠标悬停看宿主报的原文；空状态给「重试」按钮（重连 + 主动要一帧） |
 | 键盘 | `Esc` 关闭浮窗；折叠后的 chip 可 Tab 聚焦，`Enter`/`Space` 展开 |
+| 标题栏「◎」（自带浏览器） | **选择元素**：点一下后画面变成拾取模式，点任意元素，底部出现 `[ref] 标签 “文字”`，再点「交给 Agent」直接把「请操作这个页面元素：…」发进当前会话 |
+| 标题栏「◎」（有真实窗口时） | **聚焦浏览器窗口**：把借出的 Chrome 窗口带到前台（只有 `headless: false` 时才出现） |
+| 标题栏「↻」 | 重启自带浏览器（关掉当前实例并重新启动） |
+| 画面左下角「⚠ N」 | 页面错误角标：最近一次页面异常的数量，配合 `browser_console` 工具定位 |
 
 折叠后 chip 仍然可以拖动；折叠、位置、尺寸写在 `localStorage` 的 `dsh-ai-work-pip:window-v1` 里，刷新后恢复（关闭状态不写，见上一节）。
 
@@ -152,9 +156,11 @@
 | 绿 | 实时 |
 | 红 | 宿主上报错误（例如接管模式下端点无应答） |
 
-## 为什么不做「切换标签页」
+## 标签页切换
 
-浏览器视图宿主的 `select-tab` 命令会把「当前观看的标签页」**钉住**（`selectionPinned = true`），从此右栏面板不再跟随 Agent 的操作。为了让浮窗只读且不改变另一个面板的行为，本插件**从不发送 `select-tab`**：浮窗永远跟随 Agent 正在驱动的那个标签页，多标签页时只显示数量。
+自带浏览器支持多标签：标题右侧的 `×N` 点开是可滚动的页面列表，支持 ↑↓ 选择、Enter 确认、Esc 收起；行尾 `×` 关闭该页。选中某一页后浮窗**暂停自动跟随**，关掉该页或重启浏览器恢复跟随。
+
+（早期版本为了不改动浏览器视图插件的 `selectionPinned` 行为而从不切页；自带浏览器的 `select-tab` 是我们自己的协议，没有这个副作用。）
 
 ## 实现要点
 

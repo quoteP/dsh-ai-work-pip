@@ -8,12 +8,15 @@
 
 ## [Unreleased]
 
-- 修复（C 步 · 稳定 ref）：`browser_snapshot` 过去每次调用都从 `e1` 重新编号，人挑中的 `e3` 会被下一次快照悄悄绑到别的元素上。现在 ref 由元素的 `id` / `name` / 结构路径经 FNV-1a 推导（形如 `e7076ae8b`），同一元素跨多次 snapshot 保持不变；只有页面跳转或 DOM 大改才会失效。工具描述同步更新。
-- 新增（C 步 · 元素回传）：浮窗新增「选择元素」按钮。开启后点击画面任意位置，宿主用 `document.elementFromPoint` 命中元素并返回 `ref`（未快照时自动补一次 snapshot），浮窗显示 `[ref] 标签 “文字”`，点「交给 Agent」把「请操作这个页面元素：…」直接发进当前会话。WS 新增上行 `pick` / 下行 `pick`。发给 Agent 的句子对 `data:`/`blob:` 页面与超长 URL 做了截断，避免把整段 HTML 塞进消息。
+- （开发中）
+
+## [0.1.2] — 2026-12-10
 
 - 新增（B 阶段 · 借出真实窗口）：`Browser.windowBounds({x,y,width,height})` 用 `Browser.getWindowForTarget` + `Browser.setWindowBounds` 摆放可见 Chromium 窗口，`Browser.focusWindow()` 用 `Page.bringToFront` 抢焦点；配套 loopback 路由 `POST /api/ai-work-pip-browser/window-bounds` 与 `POST /api/ai-work-pip-browser/focus-window`（仅 127.0.0.1/::1、仅 POST）。headless 下两者都返回 `{ok:false, reason:'headless'}`，不抛错；`state()` 增加 `canFocusWindow`，浮窗只在有真实窗口时显示「聚焦浏览器窗口」按钮。
 - 新增：headful 下视口随窗口变化，`screenshot` / 帧消息上报真实视口尺寸（headless 仍固定 `width` × `height`）。
 - 新增：配置项 `keepProfile`（默认 `false`）。为 `true` 时复用固定 profile 目录 `%DSH_HOME%\ai-work-pip\profile`（`DSH_HOME` 缺省 `%USERPROFILE%\.dsh`），关闭浏览器不删目录、下次启动的孤儿清理也不删它（只清理孤儿进程），登录态可跨重启保留；被其它在跑宿主占用时回退到 `<profile>.host-<pid>`；为 `false` 时保持原行为（`%TEMP%` 随机目录、关闭后删除）。
+- 修复（C 步 · 稳定 ref）：`browser_snapshot` 过去每次调用都从 `e1` 重新编号，人挑中的 `e3` 会被下一次快照悄悄绑到别的元素上。现在 ref 由元素的 `id` / `name` / 结构路径经 FNV-1a 推导（形如 `e7076ae8b`），同一元素跨多次 snapshot 保持不变；只有页面跳转或 DOM 大改才会失效。工具描述同步更新。
+- 新增（C 步 · 元素回传）：浮窗新增「选择元素」按钮。开启后点击画面任意位置，宿主用 `document.elementFromPoint` 命中元素并返回 `ref`（未快照时自动补一次 snapshot），浮窗显示 `[ref] 标签 “文字”`，点「交给 Agent」把「请操作这个页面元素：…」直接发进当前会话。WS 新增上行 `pick` / 下行 `pick`。发给 Agent 的句子对 `data:`/`blob:` 页面与超长 URL 做了截断，避免把整段 HTML 塞进消息。
 
 ## [0.1.1] — 2026-12-09
 
