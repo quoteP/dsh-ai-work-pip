@@ -247,7 +247,9 @@ npm 发布已暂停（0.1.0 保留），后续只通过 GitHub 与 DSH 插件市
 | --- | --- |
 | `package.json` | bundle manifest：`dsh.bundle.patch` + `dsh.client`（`platform: web`、`immediately`、`inject`） |
 | `cordis.patch.yml` | 插入 `ai-work-pip` 这一行 |
-| `lib/index.js` | 宿主半区：空 `apply()`（纯客户端插件） |
+| `lib/index.js` | 宿主半区：状态/帧流/输入/控制路由、9 个浏览器工具 |
+| `lib/browser.js` | 私有 Chromium 控制器：启动、多标签、CDP、screencast、快照 ref、元素拾取、窗口摆放、孤儿清理 |
+| `lib/config.js` | 读取 `~/.dsh/ai-work-pip.config.json` 与环境变量 |
 | `lib/client.js` | 全部界面与订阅逻辑 |
 | `locale/zh.json`、`locale/en.json` | 插件页标题与描述（`meta.title` / `meta.description`） |
 | `icon.svg` | 插件图标（36×36 视口，屏幕 + 内嵌小窗） |
@@ -259,31 +261,17 @@ npm 发布已暂停（0.1.0 保留），后续只通过 GitHub 与 DSH 插件市
 | `docs/MAINTENANCE.md` | 维护手册：版本与发布、上游监测、验证体系、路线图、风险登记 |
 | `docs/CHANGELOG.md` | 变更记录 |
 | `scripts/verify.mjs` | 自动冒烟：`node scripts/verify.mjs`（自动发现调试端口，8 项） |
+| `scripts/test-refs.mjs` | 稳定 ref 回归（纯单测，自动起 headless Chrome） |
+| `scripts/test-pick.mjs` | 元素拾取回归（纯单测） |
 | `HOW_TO_TEST.md` | 验收清单 |
 
 ## 已知限制
 
-- 浮窗只是**视图**，不转发鼠标键盘；它和右栏原生面板可以同时看同一个浏览器。
+- 浮窗只是**视图**，不转发鼠标键盘；「选择元素」只读取元素 ref 交给 Agent，点击本身不会传给网页。它和右栏原生面板可以同时看同一个浏览器。
 - 一个宿主只有一个浏览器：浮窗跟随「当前被观看的标签页」，不是每个会话一个画面。
-- 画面按 `object-fit: contain` 放进窗口，比例不匹配时留黑边（隔离模式固定 1280×800）；默认 460×346 就是按 16:10 选的，加了 trace 行后会有细窄黑边。
+- 画面按 `object-fit: contain` 放进窗口，比例不匹配时留黑边（无头模式固定 1280×800；有头模式随窗口变化）；默认 460×346 就是按 16:10 选的，加了 trace 行后会有细窄黑边。
 - 与右栏原生面板同时打开时会互相遮挡（浮窗是 frame 级浮层），把浮窗拖开即可。
 - 置顶打开的浮动窗口**不受本插件控制大小和位置**（由操作系统拖动/缩放），也**不会跨刷新保持**：Document PiP 必须由一次点击触发，页面重新加载后需要再点一次「⊤」。
 - 页内退化模式（没有 Document PiP 的环境）里，置顶到 2000 会盖住审批弹窗；浮窗面积有限又只占一角，但仍建议先取消置顶再处理审批。系统级浮动窗口同理，它盖在应用之上，必要时把它挪开。
-- 页内置顶，不是 OS 级置顶窗口：「置顶」只在页面图层里永远最高（2000，盖住菜单与工具提示），不会盖住其它应用；真正的系统级悬浮窗需要 Electron 主进程能力，超出纯客户端插件的范围。
+- 页内置顶，不是 OS 级置顶窗口：「置顶」只在页面图层里永远最高（2000，盖住菜单与工具提示），不会盖住其它应用。
 - 暗色主题走主题变量，但本机未切换主题做逐项比对。
-
-## 从 GitHub 安装
-
-本插件不再通过 npm 分发，直接从仓库安装：
-
-```bash
-git clone https://github.com/quoteP/dsh-ai-work-pip.git
-```
-
-然后在 DSH 的「插件」页选择本地安装，或指向克隆目录：
-
-```bash
-dsh plugin add "E:/path/to/dsh-ai-work-pip"
-```
-
-> 安装后重载界面即可看到浮窗；宿主半区（端口、工具注册）需要重启 DSH 才会加载。
