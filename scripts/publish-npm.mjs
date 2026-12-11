@@ -78,24 +78,32 @@ if (!publish) {
 
 // token 走临时 userconfig：不在 argv 里，也不改全局 ~/.npmrc
 const npmrc = path.join(root, '.npmrc.publish');
+let failure = null;
 fs.writeFileSync(npmrc, '//registry.npmjs.org/:_authToken=' + token + '\n', { mode: 0o600 });
 try {
   console.log('\n=== npm publish ===');
-  const out = execFileSync(npmBin, ['publish', '--access', 'public', '--userconfig', npmrc], {
+  // The config path lives in an env var: on Windows the project path contains
+  // a space, and a shell-spawned argument would be split at it.
+  const out = execFileSync(npmBin, ['publish', '--access', 'public'], {
     cwd: root,
     encoding: 'utf8',
     ...npmSpawn,
-    stdio: ['ignore', 'pipe', 'pipe'],
+    env: { ...process.env, npm_config_userconfig: npmrc },
   });
   console.log(out.trim());
 } catch (error) {
-  console.log('publish 失败：');
-  console.log(String(error?.stdout ?? '') + String(error?.stderr ?? error));
-  process.exit(1);
+  // Remember the failure and still run the cleanup below: exiting here would
+  // skip the finally block and leave the token file on disk.
+  failure = String(error?.stdout ?? '') + String(error?.stderr ?? error);
 } finally {
   try {
     fs.rmSync(npmrc, { force: true });
   } catch {}
+}
+
+if (failure !== null) {
+  console.log('publish 失败：\n' + failure);
+  process.exit(1);
 }
 
 const mine = execFileSync('npm', ['view', pkg.name + '@' + pkg.version, 'version'], { cwd: root, encoding: 'utf8', ...npmSpawn }).trim();

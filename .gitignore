@@ -7,3 +7,4 @@ docs/media/frames*/
 tmp-*.mjs
 AGENTS.md
 MEMORY.md
+.npmrc.publish
