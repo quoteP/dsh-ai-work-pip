@@ -1,6 +1,17 @@
 # 上架清单（GitHub + npm + 插件市场）
 
-当前状态：代码、文档、演示素材、本地 git 仓库**都已就绪**；只差账号侧的三个动作（需要你本人执行）。
+当前状态：**已被 DSH Market 收录**（2026-12-10，issue #499 由 bot 自动关闭）；代码、文档、演示素材、本地 git 仓库都已就绪；npm 上仍是 `0.1.0`，需要发 `0.1.2`（市场一键安装走 `pnpm add`，不发新版用户装到的是旧版）。
+
+## npm 发布（0.1.2+）
+
+```bash
+# 1) 建 token：npmjs.com → Access Tokens
+#    Classic → Automation（绕过 2FA）；或 Granular → Read+Write + 勾选 bypass 2FA + 限定 dsh-ai-work-pip
+# 2) 发布（token 只写进临时 .npmrc，发布后自动删除，不进 argv）
+NPM_TOKEN=npm_xxx node scripts/publish-npm.mjs
+```
+
+脚本会先做四项前置检查（CHANGELOG 有当前版本、工作区干净、npm 上没有同版本、包体积与文件数），全部通过才发布；不给 `NPM_TOKEN` 时只检查不发布。
 
 ## 0. 现状核对
 
