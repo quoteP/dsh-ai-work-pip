@@ -15,6 +15,10 @@
 - 回归：`scripts/test-screenshot-degraded.mjs`（无附件服务时的降级）。
 - （开发中）
 
+## [0.1.3] — 2026-12-11
+
+- 修复：npm 发布脚本在 Windows 上通过 npm.cmd 调用会被路径空格截断，改用 npm-cli.js；失败时也会删除临时 token 文件。功能与 0.1.2 相同。
+
 ## [0.1.2] — 2026-12-10
 
 - 新增（B 阶段 · 借出真实窗口）：`Browser.windowBounds({x,y,width,height})` 用 `Browser.getWindowForTarget` + `Browser.setWindowBounds` 摆放可见 Chromium 窗口，`Browser.focusWindow()` 用 `Page.bringToFront` 抢焦点；配套 loopback 路由 `POST /api/ai-work-pip-browser/window-bounds` 与 `POST /api/ai-work-pip-browser/focus-window`（仅 127.0.0.1/::1、仅 POST）。headless 下两者都返回 `{ok:false, reason:'headless'}`，不抛错；`state()` 增加 `canFocusWindow`，浮窗只在有真实窗口时显示「聚焦浏览器窗口」按钮。
