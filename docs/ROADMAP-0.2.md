@@ -10,7 +10,7 @@
 - ✅ P1-5 `GET /api/ai-work-pip-browser/health`
 - ⛔ P0-1 / P0-2 市场与 npm：**已决定只走 GitHub，不做**（`docs/MARKET-*.md` 归档）
 - ⏳ P0-5 headful 真机走查（需要用户改配置重启）
-- ⏳ P1-1 右栏 tab 面板（下一轮：先读 tab-registry 契约并抽帧流组件，不草率开工）
+- ✅ P1-1 右栏 tab 面板（`ctx.inject(['sidebarRightTabs'])` + `sidebar.right.pane.tab`，真机验证面板显示实时画面）
 
 
 ## 一、调研结论摘要

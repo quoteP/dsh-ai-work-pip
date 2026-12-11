@@ -8,6 +8,11 @@
 
 ## [Unreleased]
 
+- 修复（严重）：帧序号混用导致画面永久冻住。`request-frame` 的回复用 `Date.now()`（1.7e12）当 seq，而 screencast 帧用递增小整数；客户端按 `seq <= previous` 去重，于是发过一次 `request-frame` 之后，所有真实帧都被当成过期丢弃。现在两条路径共用 `Browser.nextFrameSeq()` 的单调序列。
+- 修复：跨页面 ref 撞车。两个结构相同的页面（都有 `h1` + `button#a`）会得到完全相同的 ref，旧 ref 被点到新页面会静默命中别的元素。现在把 `performance.timeOrigin` 作为页面盐混入 hash，导航后 ref 全部变化（新增 `scripts/test-ref-pages.mjs`）。
+- 修复：screencast 在导航后或长时间静默后可能停止推帧，现在 `navigate` 后重启、并有宿主看门狗（有订阅且 15 秒无帧 → 重启）。
+- 新增（右栏面板）：浮窗标题栏「在右栏打开」把同一份画面放进 DSH 原生右栏；面板自己订阅帧流并每 2 秒主动补帧，与浮窗互不影响。
+- 新增（P1-1 · 右栏面板）：浮窗标题栏增加「在右栏打开」，调用 `sidebarRight.openTab` 把同一份画面放进 DSH 原生右栏。面板通过 `ctx.inject(['sidebarRightTabs'], …)` 注册 tab 类型（带 `guide`）与 `sidebar.right.pane.tab` 槽位；画面由面板自己订阅一次帧流，与浮窗互不影响。
 - 新增：`GET /api/ai-work-pip-browser/health` 诊断端点（Chrome 版本、profile 路径、运行时长、标签数、headless/keepProfile）。
 - 修复：`browser_screenshot` 在宿主没有附件服务时不再整条工具失败，改为返回 `saved:false` 与原因；截图尺寸以附件返回的 width/height 为准。
 - 修复：manifest 补顶层 `engines.dsh`（`dsh.engines.dsh` 保留），兼容只认顶层的 loader。
