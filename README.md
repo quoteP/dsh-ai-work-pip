@@ -42,6 +42,10 @@ dsh plugin add "<刚克隆的目录>"      # 装完重载界面即可看到浮�
 
 ## 更多截图
 
+![真实项目：贪吃蛇单文件网页游戏会话，浮窗同时显示 Agent 正在跑的游戏](docs/media/pip-snake.png)
+
+*真实项目里的样子：会话在跑「贪吃蛇单文件网页游戏」，浮窗右下角同步显示 Agent 打开的页面，不用切侧栏。*
+
 ![开发进行中：Agent 在改游戏，浮窗同时跟着它打开的页面](docs/media/demo-session-working.png)
 
 ![标题栏 ×N 点开的页面选择器：三页滚动列表、当前页高亮、行尾可关页](docs/media/pip-tabs.png)

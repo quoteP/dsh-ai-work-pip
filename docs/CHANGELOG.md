@@ -8,6 +8,16 @@
 
 ## [Unreleased]
 
+- 修复（严重）：「整机快照」通道**从未工作过**——它依赖 `ChatSnapshot.nodes.byKey`，而公开契约只有 `get/source/values`，选择器第一行就返回 null。改用 `values()` 枚举，并把完整 attachment（不再只是 `attachmentId`）交给 `imageUrl`，桌面截图这才真正能渲染。
+- 改进（桌面操作）：画面按「谁更新显示谁」切换——浏览器 5 秒内没有新帧、且 computer-use 截图在 5 分钟内时，显示桌面截图并标出「整机快照 · 工具 · 时间」；`browser_*` 工具自己的截图被排除，避免静态图盖掉实时帧。
+- 修复（元素拾取）：点在标题、表格、卡片留白这类「能看见但不能点」的位置时，不再把死元素交给 Agent——先向上找可交互祖先，再找最近容器里**唯一**的控件，都没有就明确回「这里没有可操作的元素」；调整过的结果以「↳」标出。新增 `scripts/test-pick-interactive.mjs`（8/8）。
+- 修复：跨页面 ref 撞车——两个结构相同的页面会得到相同 ref，旧 ref 点到新页面会静默命中别的元素。现在把 `performance.timeOrigin` 作为页面盐混入 hash，导航后 ref 全部变化（`scripts/test-ref-pages.mjs` 3/3）。
+- 修复（严重）：帧序号混用导致画面永久冻住——`request-frame` 的回复用 `Date.now()` 当 seq，而 screencast 帧用递增小整数，客户端按 `seq <= previous` 去重，于是发过一次 `request-frame` 之后所有真实帧都被丢弃。两条路径现在共用 `Browser.nextFrameSeq()`。
+- 修复：screencast 在导航后或长时间静默后可能停止推帧，现在 `navigate` 后重启，并有宿主看门狗（有订阅且 15 秒无帧 → 重启）。
+- 新增（右栏面板）：浮窗标题栏「在右栏打开」把同一份画面放进 DSH 原生右栏；面板自己订阅帧流并每 2 秒主动补帧，与浮窗互不影响。
+- 新增：`GET /api/ai-work-pip-browser/health` 诊断端点（Chrome 版本、profile、运行时长、标签数）。
+- 修复：`browser_screenshot` 在宿主没有附件服务时不再整条工具失败，改为返回 `saved:false` 与原因。
+- 改进（元素拾取）：人点在标题、表格、卡片留白这类「能看见但不能点」的地方时，不再把死元素交给 Agent——先在命中点向上找可交互祖先，再找最近容器里的控件，都没有就明确回「这里没有可操作的元素」。调整过的结果在浮窗里以「↳」标出。新增 `scripts/test-pick-interactive.mjs`（7/7）。
 - （开发中）
 
 ## [0.2.0] — 2026-12-11
